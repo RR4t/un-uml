@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="University" basedir="." default="build">
+    <target name="build">
+        <mkdir dir="classes"/>
+        <javac srcdir="." includes="*.java" destdir="classes" source="11" target="11"
+               encoding="UTF-8" includeantruntime="false">
+            <compilerarg value="-parameters"/>
+        </javac>
+    </target>
+    <target name="run" depends="build">
+        <java classname="Main" classpath="classes" fork="true" failonerror="true"><arg value="--demo"/><jvmarg value="-Dfile.encoding=UTF-8"/></java>
+    </target>
+    <target name="test" depends="build">
+        <javac srcdir="tests" destdir="classes" source="11" target="11" encoding="UTF-8"
+               classpath="classes" includeantruntime="false">
+            <compilerarg value="-parameters"/>
+        </javac>
+        <java classname="UniversityTest" classpath="classes" fork="true" failonerror="true"><jvmarg value="-Dfile.encoding=UTF-8"/></java>
+    </target>
+    <target name="jar" depends="build">
+        <jar destfile="University.jar" basedir="classes" excludes="UniversityTest*.class">
+            <manifest><attribute name="Main-Class" value="Main"/></manifest>
+        </jar>
+    </target>
+    <target name="clean">
+        <delete dir="classes"/>
+    </target>
+</project>
